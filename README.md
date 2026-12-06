@@ -1,8 +1,8 @@
 # Pocket Qwen4
 
-Run Qwen4 35B-A3B on iPhone. Use the `PocketQwen` Swift package in your own app, or try text and photo conversations in the Pocket Qwen4 sample app.
+**English** · [日本語](README.ja.md)
 
-Qwen4 35B-A3BをiPhone上で実行できる非公式のSwiftパッケージとサンプルアプリです。
+Pocket Qwen4 is an unofficial project for running Qwen4 35B-A3B on iPhone. Use the `PocketQwen` Swift package in your own app, or try text conversations and questions about photos in the Flutter sample.
 
 ## Offline demos
 
@@ -18,8 +18,8 @@ https://github.com/user-attachments/assets/3dc95bae-7620-43b0-863a-1dafef16eed6
 
 ## Requirements
 
-- Start with an iPhone 17 Pro. The deployment target is iOS 18. Inference requires a physical iPhone with 12 GB of RAM and sufficient available app memory.
-- Use Xcode 27.2 on an Apple silicon Mac. The iOS simulator supports building and testing the UI and API.
+- Inference requires a physical iPhone with iOS 18 or later, 12 GB of RAM, and sufficient available app memory. Tested on iPhone 17 Pro.
+- Use Xcode 27.2 on an Apple silicon Mac. You can build and test the UI and API in the iOS simulator.
 - For a fresh model download, allow about 31–37 GB of free space, depending on the model and whether you include vision.
 
 ## Use from Swift
@@ -28,7 +28,7 @@ The package includes its native framework and Metal libraries.
 
 1. In Xcode, choose **File → Add Package Dependencies**, enter this repository's URL, and add **PocketQwen** to your iOS app target. For a checkout on disk, use **Add Local**.
 2. Add the [Increased Memory Limit entitlement](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.kernel.increased-memory-limit) to the app target and select your signing team.
-3. Provide local file URLs for a compatible Qwen4 GGUF (`qwen4exp`). Supply every text shard in order, and supply the matching vision `mmproj` GGUF to use photos. Keep any security-scoped file access open while the session uses the files.
+3. Provide local file URLs for a compatible Qwen4 GGUF (`qwen4exp`). Supply every text shard in order. To use photos, also supply the matching vision `mmproj` GGUF. Keep any security-scoped file access open while the session uses the files.
 
 ```swift
 import Foundation
@@ -49,13 +49,13 @@ func askQwen(
 }
 ```
 
-Read `response.text` for the reply. Pass `onToken` to `generate` to receive text on a background queue as it is generated. Cancel the calling task to stop generation.
+Read `response.text` for the reply. Pass `onToken` to `generate` to receive text on a background queue as it is generated. Cancel the calling task to stop generation. Each request supports one photo.
 
 Reuse one `QwenSession` across turns and pass the conversation messages with each request. Use `prepare()` to load the model ahead of time and `await session.release()` to free model memory. Pass `QwenOptions` to change context length, output length, thinking, sampling, or photo size. The default context is 2,048 tokens. The experimental `tokens128K` option uses an 8-bit KV cache.
 
 ## Run the Flutter sample
 
-Use Flutter 3.32.4, CocoaPods, and Xcode with the Metal Toolchain installed. Run:
+With Flutter 3.32.4, CocoaPods, and the Xcode Metal Toolchain installed, run the following commands from the repository root.
 
 ```bash
 ./scripts/prepare.sh
@@ -68,9 +68,10 @@ Keep the iPhone online when first launching a development build for [Apple's sig
 
 <img src="docs/pocket-qwen-iphone.png" width="330" alt="Pocket Qwen4 chat screen">
 
-1. Open **Models** and download a text model. Choose **Get text and vision** to include photo support. You can also select your own files with **Choose GGUF files** and **Choose mmproj**.
+1. Open **Models** and download a text model. Choose **Get text and vision** to include photo support. To use your own model, select all its text shards together with **Choose GGUF files**. Add the matching projector with **Choose mmproj** for photos.
 2. Open **Chat** to send a message. The photo button lets you pick a photo or take one with the camera.
 3. Open **Settings** to change the system prompt, generation settings, or photo size. Tap **Save** to apply your changes.
+4. To remove downloaded files, open **Models** and choose **Delete model** or **Delete vision**.
 
 | Model | Free space for text | Free space for text and vision |
 | --- | ---: | ---: |
@@ -78,11 +79,9 @@ Keep the iPhone online when first launching a development build for [Apple's sig
 | UD-Q4_K_M | 36.18 GB | 37.08 GB |
 | JA-NoZhLeak | 33.04 GB | 33.94 GB |
 
-アプリでは「モデル」でテキストモデルと画像用モデルを取得し、「会話」で質問できます。設定は「保存」で反映されます。手持ちのGGUFを使う場合は、分割ファイルをまとめて選んでください。
-
 ## Build and test
 
-To rebuild the Swift package's native framework from source, use Xcode with the Metal Toolchain, Python 3, and CocoaPods:
+To rebuild the Swift package's native framework from source, install Xcode with the Metal Toolchain, Python 3, and CocoaPods, then run the following commands.
 
 ```bash
 python3 scripts/build_swift_framework.py
@@ -96,3 +95,5 @@ For Swift package tests, select the **PocketQwen** scheme and an available iOS s
 The app and its Swift and Flutter interfaces use [Apache-2.0](LICENSE). The inference engine includes [MIT-licensed llama.cpp and ggml code](packages/qwen_runtime/ios/third_party/llama.cpp/LICENSE). See [NOTICE](NOTICE) and [source attribution](packages/qwen_runtime/ios/third_party/llama.cpp/UPSTREAM.md) for bundled components.
 
 Get compatible GGUF files from [Unsloth](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF) or the Japanese-adjusted [JA-NoZhLeak distribution](https://huggingface.co/mattyatea/Qwen4-35B-A3B-UD-IQ4_XS-JA-NoZhLeak-GGUF). The sample app verifies its downloads against fixed SHA-256 checksums. The original weights are from the [Qwen Team](https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/main/LICENSE).
+
+[Changelog](CHANGELOG.md)

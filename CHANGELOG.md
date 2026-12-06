@@ -1,5 +1,7 @@
 # Changelog
 
+**English** · [日本語](CHANGELOG.ja.md)
+
 ## 0.1.0
 
 - Swift package for on-device text and photo conversations with Qwen4 35B-A3B.
