@@ -63,11 +63,7 @@ class ModelsScreen extends StatelessWidget {
           if (storage != null && !storage.supported) ...[
             const SizedBox(height: 12),
             Notice(
-              tr(
-                context,
-                'Requires a supported iPhone with 12 GB of RAM.',
-                'RAM 12 GBの対応iPhoneが必要です。',
-              ),
+              tr(context, 'Requires a physical iPhone.', 'iPhone実機が必要です。'),
               warning: true,
             ),
           ],

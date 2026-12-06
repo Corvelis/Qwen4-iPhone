@@ -21,8 +21,6 @@ https://github.com/user-attachments/assets/3dc95bae-7620-43b0-863a-1dafef16eed6
 ## 動作環境
 
 - 推論には、アプリが十分なメモリを利用できるiPhone実機が必要です。iPhone 17 Proで動作を確認しています。デプロイメントターゲットはiOS 18です。
-- 現行版はモデルの読み込み時に、端末の物理メモリが11 GiB以上で、アプリが利用できるメモリが5 GiB以上あることを確認します。
-- Appleシリコン搭載のMacとXcode 27.2でビルドを確認しています。Xcode 27.0ベータでも、ビルド済みのMetalライブラリを使ってSwiftパッケージとFlutterサンプルをiPhone向けにビルドできることを確認しています。UIとAPIのテストにはiOSシミュレータも使えます。
 - モデルを新規にダウンロードするには、モデルの種類と画像入力の有無に応じて約31〜37 GBの空き容量が必要です。
 
 ## Swiftから使う
@@ -58,16 +56,14 @@ func askQwen(
 
 ## Flutterサンプルを動かす
 
-Flutter 3.32.4、CocoaPods、Metal Shading Language 4.0に対応したXcodeのMetal Toolchainを用意してから、リポジトリのルートで次のコマンドを実行します。
+Flutter、CocoaPods、Metal Shading Language 4.0に対応したXcodeのMetal Toolchainを用意し、リポジトリのルートで以下を実行します。
 
 ```bash
 ./scripts/prepare.sh
 open ios/Runner.xcworkspace
 ```
 
-Xcodeで署名チームを選び、固有のバンドル識別子を設定します。実行先にiPhoneを選び、アプリを起動します。推論速度を測るときはReleaseビルドを使用してください。
-
-開発ビルドを初めて起動する際は、[Appleの署名検証](https://developer.apple.com/help/account/provisioning-profiles/provisioning-profile-updates/)のためiPhoneをインターネットに接続してください。モデルをダウンロードした後はオフラインで使えます。
+Xcodeで署名チームと固有のバンドル識別子を設定し、iPhoneを実行先に選びます。
 
 <img src="docs/pocket-qwen-iphone.png" width="330" alt="Pocket Qwen4の会話画面">
 

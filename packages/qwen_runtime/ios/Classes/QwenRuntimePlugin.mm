@@ -95,7 +95,7 @@ UIViewController *presenter() {
 
 - (void)deviceInfo:(NSDictionary *)args result:(FlutterResult)result {
   const uint64_t ram = NSProcessInfo.processInfo.physicalMemory;
-  const BOOL supported = !TARGET_OS_SIMULATOR && ram >= 11ULL * 1024 * 1024 * 1024;
+  const BOOL supported = !TARGET_OS_SIMULATOR;
   NSMutableDictionary *info = [@{@"supported": @(supported), @"ram": @(ram)} mutableCopy];
   NSString *directory = [args[@"directory"] isKindOfClass:NSString.class] ? args[@"directory"] : nil;
   if (directory.length > 0) {

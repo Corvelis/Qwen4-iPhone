@@ -19,8 +19,6 @@ https://github.com/user-attachments/assets/3dc95bae-7620-43b0-863a-1dafef16eed6
 ## Requirements
 
 - Inference requires a physical iPhone with sufficient memory available to the app. Tested on iPhone 17 Pro. The deployment target is iOS 18.
-- The current version checks for at least 11 GiB of physical memory and 5 GiB of memory available to the app when loading the model.
-- Builds have been verified on an Apple silicon Mac with Xcode 27.2. The Swift package and Flutter sample also build for iPhone with Xcode 27.0 beta using prebuilt Metal libraries. You can test the UI and API in the iOS simulator.
 - For a fresh model download, allow about 31–37 GB of free space, depending on the model and whether you include vision.
 
 ## Use from Swift
@@ -56,16 +54,14 @@ Reuse one `QwenSession` across turns and pass the conversation messages with eac
 
 ## Run the Flutter sample
 
-Install Flutter 3.32.4, CocoaPods, and an Xcode Metal Toolchain that supports Metal Shading Language 4.0. Run the following commands from the repository root.
+Install Flutter, CocoaPods, and an Xcode Metal Toolchain that supports Metal Shading Language 4.0. Run the following commands from the repository root.
 
 ```bash
 ./scripts/prepare.sh
 open ios/Runner.xcworkspace
 ```
 
-In Xcode, select your signing team and set a unique bundle identifier. Select your iPhone and run the app. Use a Release build to measure inference performance.
-
-Keep the iPhone online when first launching a development build for [Apple's signing verification](https://developer.apple.com/help/account/provisioning-profiles/provisioning-profile-updates/). After downloading a model, you can use it offline.
+In Xcode, set your signing team and a unique bundle identifier, then select your iPhone as the run destination.
 
 <img src="docs/pocket-qwen-iphone.png" width="330" alt="Pocket Qwen4 chat screen">
 

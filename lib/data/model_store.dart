@@ -265,7 +265,7 @@ class ModelStore {
       final root = await _directory();
       final info = await deviceInfo(root.path);
       if (info['supported'] != true) {
-        throw StateError('Qwen4 needs a supported 12 GB iPhone.');
+        throw StateError('Model downloads require a physical iPhone.');
       }
       final receipts = await _readReceipts(root);
       var remainingBytes = 0;

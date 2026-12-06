@@ -425,7 +425,7 @@ std::string formatPrompt(Session &state, NSArray *messages, int imageIndex,
 std::unique_ptr<Session> loadModel(const std::vector<std::string> &paths, int requestedBatch, bool useQ8Cache,
                                    QwenShouldContinue shouldContinue, NSError **error) {
 #if TARGET_OS_SIMULATOR
-  fail(error, QwenErrorUnsupportedDevice, @"Run inference on a supported physical iPhone.");
+  fail(error, QwenErrorUnsupportedDevice, @"Run inference on a physical iPhone.");
   return nullptr;
 #else
 #if TARGET_OS_IOS
@@ -433,10 +433,6 @@ std::unique_ptr<Session> loadModel(const std::vector<std::string> &paths, int re
 #else
   const uint64_t available = NSProcessInfo.processInfo.physicalMemory;
 #endif
-  if (NSProcessInfo.processInfo.physicalMemory < 11 * GiB || available < 5 * GiB) {
-    fail(error, QwenErrorMemory, @"Qwen4 needs a 12 GB iPhone and at least 5 GiB of available app memory.");
-    return nullptr;
-  }
   static dispatch_once_t token;
   dispatch_once(&token, ^{
     llama_log_set([](ggml_log_level level, const char *text, void *) {
