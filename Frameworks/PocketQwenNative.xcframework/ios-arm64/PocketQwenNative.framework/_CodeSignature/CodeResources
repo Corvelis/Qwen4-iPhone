@@ -32,6 +32,10 @@
 		<data>
 		3+xyr+Q2BMgn2M5fGbhvcDWz8xY=
 		</data>
+		<key>Licenses/rotate-bits.txt</key>
+		<data>
+		TaANefSq8PxhE+qJD4AZsEMBoZU=
+		</data>
 		<key>Licenses/sha256.txt</key>
 		<data>
 		JgjpXBgOK8rBEw4Wcp0tfUIyg/Y=
@@ -46,7 +50,7 @@
 		</data>
 		<key>Licenses/xxhash.txt</key>
 		<data>
-		j5FBoedwU4xdJH2DTLlhU1Qb4ms=
+		3+mUEMVProS91kFJAc0bv6A1kk4=
 		</data>
 		<key>Modules/module.modulemap</key>
 		<data>
@@ -109,6 +113,13 @@
 			OgUndcAuaPGe9BPn7PYW+k8EnoLyDy7rXQYuTObPkek=
 			</data>
 		</dict>
+		<key>Licenses/rotate-bits.txt</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			ygtErsEBr7a0b0w5sjNp+gamT7nArdN8JonXAhVv7lU=
+			</data>
+		</dict>
 		<key>Licenses/sha256.txt</key>
 		<dict>
 			<key>hash2</key>
@@ -134,7 +145,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			b/7bwPeHhhLSsjWJ8f8qsVYz4d95Y6XZ/HUOxVAMfno=
+			O+NcItJAJfGIDVJwb5MJ95SLALCdwG3PjItM7QuPsM0=
 			</data>
 		</dict>
 		<key>Modules/module.modulemap</key>
