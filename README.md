@@ -20,13 +20,14 @@ https://github.com/user-attachments/assets/3dc95bae-7620-43b0-863a-1dafef16eed6
 
 ## 動作環境
 
-- 推論には、iOS 18以降と12 GBのRAMを備え、アプリに十分な空きメモリを確保できるiPhone実機が必要です。iPhone 17 Proで動作を確認しています。
-- ビルドにはAppleシリコン搭載のMacとXcode 27.2を使用します。UIとAPIのビルドやテストにはiOSシミュレータも使えます。
+- 推論には、アプリが十分なメモリを利用できるiPhone実機が必要です。iPhone 17 Proで動作を確認しています。デプロイメントターゲットはiOS 18です。
+- 現行版はモデルの読み込み時に、端末の物理メモリが11 GiB以上で、アプリが利用できるメモリが5 GiB以上あることを確認します。
+- Appleシリコン搭載のMacとXcode 27.2でビルドを確認しています。Xcode 27.0ベータでも、ビルド済みのMetalライブラリを使ってSwiftパッケージとFlutterサンプルをiPhone向けにビルドできることを確認しています。UIとAPIのテストにはiOSシミュレータも使えます。
 - モデルを新規にダウンロードするには、モデルの種類と画像入力の有無に応じて約31〜37 GBの空き容量が必要です。
 
 ## Swiftから使う
 
-Swiftパッケージには、ネイティブフレームワークとMetalライブラリが含まれます。
+Swiftパッケージには、ネイティブフレームワークとMetalライブラリが含まれます。Swiftツールチェーン6.0以降が必要です。
 
 1. Xcodeの **File → Add Package Dependencies** でこのリポジトリのURLを指定し、iOSアプリのターゲットに **PocketQwen** を追加します。ローカルにクローン済みの場合は **Add Local** を選びます。
 2. アプリのターゲットに [Increased Memory Limitエンタイトルメント](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.kernel.increased-memory-limit)を追加し、署名チームを設定します。
@@ -57,7 +58,7 @@ func askQwen(
 
 ## Flutterサンプルを動かす
 
-Flutter 3.32.4、CocoaPods、XcodeのMetal Toolchainを用意してから、リポジトリのルートで次のコマンドを実行します。
+Flutter 3.32.4、CocoaPods、Metal Shading Language 4.0に対応したXcodeのMetal Toolchainを用意してから、リポジトリのルートで次のコマンドを実行します。
 
 ```bash
 ./scripts/prepare.sh
@@ -83,7 +84,7 @@ Xcodeで署名チームを選び、固有のバンドル識別子を設定しま
 
 ## ビルドとテスト
 
-Swiftパッケージのネイティブフレームワークをソースからビルドするには、XcodeとMetal Toolchain、Python 3、CocoaPodsを用意して、次のコマンドを実行します。
+Swiftパッケージのネイティブフレームワークをソースからビルドするには、XcodeとMetal Shading Language 4.0に対応したMetal Toolchain、Python 3、CocoaPodsを用意して、次のコマンドを実行します。
 
 ```bash
 python3 scripts/build_swift_framework.py

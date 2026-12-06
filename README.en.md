@@ -18,13 +18,14 @@ https://github.com/user-attachments/assets/3dc95bae-7620-43b0-863a-1dafef16eed6
 
 ## Requirements
 
-- Inference requires a physical iPhone with iOS 18 or later, 12 GB of RAM, and sufficient available app memory. Tested on iPhone 17 Pro.
-- Use Xcode 27.2 on an Apple silicon Mac. You can build and test the UI and API in the iOS simulator.
+- Inference requires a physical iPhone with sufficient memory available to the app. Tested on iPhone 17 Pro. The deployment target is iOS 18.
+- The current version checks for at least 11 GiB of physical memory and 5 GiB of memory available to the app when loading the model.
+- Builds have been verified on an Apple silicon Mac with Xcode 27.2. The Swift package and Flutter sample also build for iPhone with Xcode 27.0 beta using prebuilt Metal libraries. You can test the UI and API in the iOS simulator.
 - For a fresh model download, allow about 31–37 GB of free space, depending on the model and whether you include vision.
 
 ## Use from Swift
 
-The package includes its native framework and Metal libraries.
+The package includes its native framework and Metal libraries. It requires Swift tools 6.0 or later.
 
 1. In Xcode, choose **File → Add Package Dependencies**, enter this repository's URL, and add **PocketQwen** to your iOS app target. For a checkout on disk, use **Add Local**.
 2. Add the [Increased Memory Limit entitlement](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.kernel.increased-memory-limit) to the app target and select your signing team.
@@ -55,7 +56,7 @@ Reuse one `QwenSession` across turns and pass the conversation messages with eac
 
 ## Run the Flutter sample
 
-With Flutter 3.32.4, CocoaPods, and the Xcode Metal Toolchain installed, run the following commands from the repository root.
+Install Flutter 3.32.4, CocoaPods, and an Xcode Metal Toolchain that supports Metal Shading Language 4.0. Run the following commands from the repository root.
 
 ```bash
 ./scripts/prepare.sh
@@ -81,7 +82,7 @@ Keep the iPhone online when first launching a development build for [Apple's sig
 
 ## Build and test
 
-To rebuild the Swift package's native framework from source, install Xcode with the Metal Toolchain, Python 3, and CocoaPods, then run the following commands.
+To rebuild the Swift package's native framework from source, install Xcode with a Metal Toolchain that supports Metal Shading Language 4.0, Python 3, and CocoaPods. Then run the following commands.
 
 ```bash
 python3 scripts/build_swift_framework.py
