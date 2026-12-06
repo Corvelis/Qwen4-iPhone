@@ -4,9 +4,17 @@ Run Qwen4 35B-A3B on iPhone. Use the `PocketQwen` Swift package in your own app,
 
 Qwen4 35B-A3BをiPhone上で実行できる非公式のSwiftパッケージとサンプルアプリです。
 
-iPhone 17 Pro in airplane mode · [Text demo](docs/demo-text.mp4) · [Camera demo](docs/demo-vision.mp4)
+## Offline demos
 
-<img src="docs/pocket-qwen-iphone.png" width="330" alt="Pocket Qwen4 chat screen">
+Recorded on an iPhone 17 Pro in airplane mode.
+
+### Text conversation
+
+https://github.com/user-attachments/assets/0255c1a6-4f0f-4ffe-939c-6733d75698bb
+
+### Camera and photo question
+
+https://github.com/user-attachments/assets/3dc95bae-7620-43b0-863a-1dafef16eed6
 
 ## Requirements
 
@@ -57,6 +65,8 @@ open ios/Runner.xcworkspace
 In Xcode, select your signing team and set a unique bundle identifier. Select your iPhone and run the app. Use a Release build to measure inference performance.
 
 Keep the iPhone online when first launching a development build for [Apple's signing verification](https://developer.apple.com/help/account/provisioning-profiles/provisioning-profile-updates/). After downloading a model, you can use it offline.
+
+<img src="docs/pocket-qwen-iphone.png" width="330" alt="Pocket Qwen4 chat screen">
 
 1. Open **Models** and download a text model. Choose **Get text and vision** to include photo support. You can also select your own files with **Choose GGUF files** and **Choose mmproj**.
 2. Open **Chat** to send a message. The photo button lets you pick a photo or take one with the camera.
