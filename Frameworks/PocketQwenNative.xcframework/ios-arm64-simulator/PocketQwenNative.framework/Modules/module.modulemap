@@ -1,0 +1,4 @@
+framework module PocketQwenNative {
+  umbrella header "QwenRuntime.h"
+  export *
+}

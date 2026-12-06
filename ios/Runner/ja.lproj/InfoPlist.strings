@@ -1,0 +1,2 @@
+"NSCameraUsageDescription" = "撮影した写真について、このiPhone上のQwen4に質問するためにカメラを使います。";
+"NSPhotoLibraryUsageDescription" = "このiPhone上のQwen4に送る写真を選ぶために、写真ライブラリを使います。";

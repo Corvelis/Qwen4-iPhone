@@ -1,0 +1,32 @@
+name: qwen4_iphone
+description: Offline text and image conversations with Qwen4 on iPhone.
+publish_to: none
+version: 0.1.0+4
+
+environment:
+  sdk: ^3.8.1
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  crypto: ^3.0.6
+  flutter_markdown_plus: ^1.0.7
+  image_picker: ^1.2.1
+  markdown: ^7.3.0
+  path: ^1.9.1
+  path_provider: ^2.1.5
+  shared_preferences: ^2.5.3
+  qwen_runtime:
+    path: packages/qwen_runtime
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/licenses/

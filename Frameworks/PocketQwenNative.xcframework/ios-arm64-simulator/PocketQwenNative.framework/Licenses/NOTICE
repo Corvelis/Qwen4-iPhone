@@ -1,0 +1,15 @@
+Pocket Qwen4
+Copyright 2026 StackChan Pet Talk contributors
+
+The Pocket Qwen4 app and its Swift and Flutter interfaces are licensed
+under the Apache License, Version 2.0. They include portions of
+StackChan Pet Talk, copyright 2026 StackChan Pet Talk contributors.
+
+The vendored llama.cpp and ggml code preserves the MIT notice for the
+ggml authors and tc-mb. Other dependency notices are preserved with the
+vendored headers or license files and included under assets/licenses.
+
+Qwen4-35B-A3B is by the Alibaba Qwen Team. The app downloads the
+Apache-2.0 GGUF distribution and vision projector from Unsloth.
+The app also downloads mattyatea's Apache-2.0 JA-NoZhLeak model,
+which adapts Unsloth's UD-IQ4_XS distribution.
