@@ -1,34 +1,36 @@
 # Pocket Qwen4
 
-**English** · [日本語](README.ja.md)
+**日本語** · [English](README.en.md)
 
-Pocket Qwen4 is an unofficial project for running Qwen4 35B-A3B on iPhone. Use the `PocketQwen` Swift package in your own app, or try text conversations and questions about photos in the Flutter sample.
+Pocket Qwen4は、iPhone上でQwen4 35B-A3Bを実行する非公式プロジェクトです。Swiftパッケージの `PocketQwen` を組み込んだり、Flutterのサンプルアプリでテキスト会話や画像についての質問を試したりできます。
 
-## Offline demos
+<a name="offline-demos"></a>
 
-Recorded on an iPhone 17 Pro in airplane mode.
+## オフラインでの動作デモ
 
-### Text conversation
+iPhone 17 Proを機内モードにした状態で収録しました。
+
+### テキスト会話
 
 https://github.com/user-attachments/assets/0255c1a6-4f0f-4ffe-939c-6733d75698bb
 
-### Camera and photo question
+### カメラで撮った画像について質問
 
 https://github.com/user-attachments/assets/3dc95bae-7620-43b0-863a-1dafef16eed6
 
-## Requirements
+## 動作環境
 
-- Inference requires a physical iPhone with iOS 18 or later, 12 GB of RAM, and sufficient available app memory. Tested on iPhone 17 Pro.
-- Use Xcode 27.2 on an Apple silicon Mac. You can build and test the UI and API in the iOS simulator.
-- For a fresh model download, allow about 31–37 GB of free space, depending on the model and whether you include vision.
+- 推論には、iOS 18以降と12 GBのRAMを備え、アプリに十分な空きメモリを確保できるiPhone実機が必要です。iPhone 17 Proで動作を確認しています。
+- ビルドにはAppleシリコン搭載のMacとXcode 27.2を使用します。UIとAPIのビルドやテストにはiOSシミュレータも使えます。
+- モデルを新規にダウンロードするには、モデルの種類と画像入力の有無に応じて約31〜37 GBの空き容量が必要です。
 
-## Use from Swift
+## Swiftから使う
 
-The package includes its native framework and Metal libraries.
+Swiftパッケージには、ネイティブフレームワークとMetalライブラリが含まれます。
 
-1. In Xcode, choose **File → Add Package Dependencies**, enter this repository's URL, and add **PocketQwen** to your iOS app target. For a checkout on disk, use **Add Local**.
-2. Add the [Increased Memory Limit entitlement](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.kernel.increased-memory-limit) to the app target and select your signing team.
-3. Provide local file URLs for a compatible Qwen4 GGUF (`qwen4exp`). Supply every text shard in order. To use photos, also supply the matching vision `mmproj` GGUF. Keep any security-scoped file access open while the session uses the files.
+1. Xcodeの **File → Add Package Dependencies** でこのリポジトリのURLを指定し、iOSアプリのターゲットに **PocketQwen** を追加します。ローカルにクローン済みの場合は **Add Local** を選びます。
+2. アプリのターゲットに [Increased Memory Limitエンタイトルメント](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.kernel.increased-memory-limit)を追加し、署名チームを設定します。
+3. 対応するQwen4 GGUF（`qwen4exp`）のローカルファイルURLを指定します。分割モデルは全ファイルを順番に渡します。画像を使う場合は、モデルに対応する `mmproj` のGGUFも渡します。セキュリティスコープ付きURLを使用する場合は、セッションがファイルを使用している間、アクセスを維持してください。
 
 ```swift
 import Foundation
@@ -49,51 +51,51 @@ func askQwen(
 }
 ```
 
-Read `response.text` for the reply. Pass `onToken` to `generate` to receive text on a background queue as it is generated. Cancel the calling task to stop generation. Each request supports one photo.
+回答は `response.text` で取得します。`generate` に `onToken` を渡すと、生成中のテキストをバックグラウンドキューで受け取れます。生成を停止するには呼び出し元のタスクをキャンセルします。画像は1リクエストにつき1枚まで指定できます。
 
-Reuse one `QwenSession` across turns and pass the conversation messages with each request. Use `prepare()` to load the model ahead of time and `await session.release()` to free model memory. Pass `QwenOptions` to change context length, output length, thinking, sampling, or photo size. The default context is 2,048 tokens. The experimental `tokens128K` option uses an 8-bit KV cache.
+会話を続ける場合は同じ `QwenSession` を使い、各リクエストに会話のメッセージを渡します。先にモデルを読み込むには `prepare()`、モデルが使っているメモリを解放するには `await session.release()` を呼びます。`QwenOptions` でコンテキスト長、最大出力トークン数、Thinking、サンプリング、画像サイズを設定できます。既定のコンテキスト長は2,048トークンです。実験設定の `tokens128K` では8ビットのKVキャッシュを使います。
 
-## Run the Flutter sample
+## Flutterサンプルを動かす
 
-With Flutter 3.32.4, CocoaPods, and the Xcode Metal Toolchain installed, run the following commands from the repository root.
+Flutter 3.32.4、CocoaPods、XcodeのMetal Toolchainを用意してから、リポジトリのルートで次のコマンドを実行します。
 
 ```bash
 ./scripts/prepare.sh
 open ios/Runner.xcworkspace
 ```
 
-In Xcode, select your signing team and set a unique bundle identifier. Select your iPhone and run the app. Use a Release build to measure inference performance.
+Xcodeで署名チームを選び、固有のバンドル識別子を設定します。実行先にiPhoneを選び、アプリを起動します。推論速度を測るときはReleaseビルドを使用してください。
 
-Keep the iPhone online when first launching a development build for [Apple's signing verification](https://developer.apple.com/help/account/provisioning-profiles/provisioning-profile-updates/). After downloading a model, you can use it offline.
+開発ビルドを初めて起動する際は、[Appleの署名検証](https://developer.apple.com/help/account/provisioning-profiles/provisioning-profile-updates/)のためiPhoneをインターネットに接続してください。モデルをダウンロードした後はオフラインで使えます。
 
-<img src="docs/pocket-qwen-iphone.png" width="330" alt="Pocket Qwen4 chat screen">
+<img src="docs/pocket-qwen-iphone.png" width="330" alt="Pocket Qwen4の会話画面">
 
-1. Open **Models** and download a text model. Choose **Get text and vision** to include photo support. To use your own model, select all its text shards together with **Choose GGUF files**. Add the matching projector with **Choose mmproj** for photos.
-2. Open **Chat** to send a message. The photo button lets you pick a photo or take one with the camera.
-3. Open **Settings** to change the system prompt, generation settings, or photo size. Tap **Save** to apply your changes.
-4. To remove downloaded files, open **Models** and choose **Delete model** or **Delete vision**.
+1. **モデル**を開き、テキストモデルをダウンロードします。写真も使う場合は **画像対応込みで取得** を選びます。手持ちのモデルを使う場合は **GGUFを選ぶ** でテキストモデルの全ファイルをまとめて選択し、画像用のファイルは **画像用mmprojを選ぶ** で指定します。
+2. **会話**を開いてメッセージを送ります。写真ボタンから写真を選ぶか、カメラで撮影できます。
+3. **設定**でシステムプロンプト、生成設定、画像サイズを変更できます。変更を反映するには **保存** を押します。
+4. ダウンロード済みファイルを消すには、**モデル**で **モデルを削除** または **画像用を削除** を選びます。
 
-| Model | Free space for text | Free space for text and vision |
+| モデル | テキスト用に必要な空き容量 | 画像対応込みで必要な空き容量 |
 | --- | ---: | ---: |
 | UD-IQ3_S | 30.81 GB | 31.71 GB |
 | UD-Q4_K_M | 36.18 GB | 37.08 GB |
 | JA-NoZhLeak | 33.04 GB | 33.94 GB |
 
-## Build and test
+## ビルドとテスト
 
-To rebuild the Swift package's native framework from source, install Xcode with the Metal Toolchain, Python 3, and CocoaPods, then run the following commands.
+Swiftパッケージのネイティブフレームワークをソースからビルドするには、XcodeとMetal Toolchain、Python 3、CocoaPodsを用意して、次のコマンドを実行します。
 
 ```bash
 python3 scripts/build_swift_framework.py
 xcodebuild -scheme PocketQwen -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO build
 ```
 
-For Swift package tests, select the **PocketQwen** scheme and an available iOS simulator in Xcode, then choose **Product → Test**. For the Flutter sample, run `flutter analyze` and `flutter test` after preparing the project.
+Swiftパッケージをテストするには、Xcodeで **PocketQwen** スキームと利用可能なiOSシミュレータを選び、**Product → Test** を実行します。Flutterサンプルは、セットアップ後に `flutter analyze` と `flutter test` を実行します。
 
-## Licenses and models
+## ライセンスとモデル
 
-The app and its Swift and Flutter interfaces use [Apache-2.0](LICENSE). The inference engine includes [MIT-licensed llama.cpp and ggml code](packages/qwen_runtime/ios/third_party/llama.cpp/LICENSE). See [NOTICE](NOTICE) and [source attribution](packages/qwen_runtime/ios/third_party/llama.cpp/UPSTREAM.md) for bundled components.
+アプリとSwift・Flutterインターフェースは [Apache-2.0](LICENSE) です。推論エンジンには [MITライセンスのllama.cppとggml](packages/qwen_runtime/ios/third_party/llama.cpp/LICENSE) が含まれています。同梱コンポーネントの詳細は [NOTICE](NOTICE) と [ソースの出典](packages/qwen_runtime/ios/third_party/llama.cpp/UPSTREAM.md) を参照してください。
 
-Get compatible GGUF files from [Unsloth](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF) or the Japanese-adjusted [JA-NoZhLeak distribution](https://huggingface.co/mattyatea/Qwen4-35B-A3B-UD-IQ4_XS-JA-NoZhLeak-GGUF). The sample app verifies its downloads against fixed SHA-256 checksums. The original weights are from the [Qwen Team](https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/main/LICENSE).
+対応するGGUFは [Unsloth](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF) または日本語調整版の [JA-NoZhLeak](https://huggingface.co/mattyatea/Qwen4-35B-A3B-UD-IQ4_XS-JA-NoZhLeak-GGUF) から取得できます。サンプルアプリはダウンロードしたファイルをSHA-256チェックサムで照合します。元のモデルの重みは [Qwen Team](https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/main/LICENSE) が配布しています。
 
-[Changelog](CHANGELOG.md)
+[変更履歴](CHANGELOG.ja.md)
